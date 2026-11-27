@@ -47,7 +47,7 @@ export function PokemonInfoViewPending({ pokemonName }) {
   };
 
   return (
-    <div role="alert">
+    <div>
       <h2><u><i>Ви ввели ім'я покемона</i></u>: <b>{pokemonName}</b></h2>
       <div className={css.spinnerBox}>
         <ImSpinner size="36" className={css.iconSpin} />

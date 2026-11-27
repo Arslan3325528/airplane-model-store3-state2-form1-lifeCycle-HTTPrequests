@@ -31,6 +31,10 @@ import axios from "axios";
 //     .get(`https://pokeapi.co/api/v2/pokemon/${name}`)
 //     .then(response => response.data)
 //     .catch(error => {
+//       //! Помилка: 403
+//       if (error.response?.status === 403) {
+//         throw new Error(`Сталася синтаксична помилка при введенні імені «${name}»`);
+//       };
 //       //! Помилка: 404
 //       if (error.response?.status === 404) {
 //         throw new Error(`Покемена з ім'ям «${name}» не існує`);
@@ -48,15 +52,14 @@ async function fetchPokemon(name) {
     console.log("🅰️xios==>✅response:", response);
     return response.data;
   } catch (error) {
-    //! Помилка: 404
+    //! Помилка: 403
+    if (error.response?.status === 403) {
+      console.log("🅰️xios==>❌error-403:", error);
+      throw new Error(`Сталася синтаксична помилка при введенні імені «${name}»`);
+    };//! Помилка: 404
     if (error.response?.status === 404) {
       console.log("🅰️xios==>❌error-404", error);
       throw new Error(`Покемена з ім'ям «${name}» не існує`);
-    };
-    //! Помилка: 400
-    if (error.response?.status === 400) {
-      console.log("🅰️xios==>❌error-400:", error);
-      throw new Error(`Сталася синтаксична помилка при введенні імені «${name}»`);
     };
     //! Інша помилка
     console.log("🅰️xios==>❌error-(інша помилка):", error);
