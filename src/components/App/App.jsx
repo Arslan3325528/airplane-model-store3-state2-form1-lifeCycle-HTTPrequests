@@ -54,7 +54,7 @@ import { updateSelectedModels } from '@/utils'; //! формуємо(оновл�
 //* ***** План переходу с localStorage на HTTP-запити с json-server *****
 //?
 //? 1. Перший Render (змінюємо деякі початкові значення State):
-//?   - aircrafts: [], NEW!!! - початковий масив aircraftsArr з json-server
+//?   - aircrafts: [], NEW!!! - початковий масив aircrafts з json-server
 //?   - aircraftsArr: [],
 //?   - aircraftsArrAfterFiltration: [],
 //?   - modelsSelectedScale: [],
@@ -130,7 +130,7 @@ const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 //! Компонент-клас
 export class App extends Component {
   state = {
-    aircrafts: [], //? початковий масив aircraftsArr з json-server
+    aircrafts: [], //? початковий масив aircrafts з json-server
     // aircraftsArr: aircrafts, //! запис початкового масиву aircrafts в aircraftsArr
     aircraftsArr: [], //? запис початкового масиву aircrafts в aircraftsArr
     aircraftsTitle: "Магазин моделей літальних апаратів",
