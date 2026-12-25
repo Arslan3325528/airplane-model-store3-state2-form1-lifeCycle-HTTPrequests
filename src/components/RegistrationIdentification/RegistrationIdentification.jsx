@@ -48,7 +48,7 @@ export function RegistrationIdentification({
         :
         loader
           ?
-          <Loader/>
+          <Loader />
           :
           <h2 className={`${css.titleRegistrationIdentification} ${css.titleReminderRegistrationIdentification}`}>
             <i>Для здійснення покупок необхідно увійти до свого акаунту ⇒</i>
@@ -82,7 +82,7 @@ export function RegistrationIdentification({
 
         {activeUser && !loader &&
           <>
-          <img src={activeUser.userAvatar ?? defaultImage} alt={activeUser.userName} style={{width: "80px"}} />
+            <img src={activeUser.userAvatar ?? defaultImage} alt={activeUser.userName} style={{ width: "80px" }} />
             <button
               className={`${css.buttonRegistrationIdentification} ${css.buttonSignOut}`}
               type="button"
